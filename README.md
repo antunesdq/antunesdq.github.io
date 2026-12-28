@@ -1,41 +1,43 @@
-# Personal Portfolio - GitHub Pages
+# antunesdq.github.io
 
-This repository contains my personal portfolio website hosted on GitHub Pages.
+Personal site of Matheus Duque, served by GitHub Pages at www.antunesdq.me.
 
-## Deployment Instructions
+It is a single page styled like a data workspace: a plain résumé plus a scrolling tour
+(SQL editor, dashboard, career pipeline, project demos, platform cards).
 
-1. Create a new repository on GitHub named `antunesdq.github.io`
-2. Clone the repository to your local machine
-3. Add these files to the repository
-4. Push the changes to GitHub
-5. Go to the repository settings on GitHub
-6. Navigate to the "Pages" section
-7. Under "Source", select "main" branch
-8. Click "Save"
-9. Wait a few minutes for GitHub to build and deploy your site
-10. Your site will be available at https://antunesdq.github.io
+## Editing
 
-## Customization
+All content lives in `app/profile.js`. After changing it, regenerate the parts that must be
+readable without JavaScript (the résumé inside `index.html`, the search metadata and `llms.txt`):
 
-Feel free to customize the content:
+    node app/build.mjs
 
-- Update the profile image by replacing the placeholder in the HTML
-- Edit the work experience timeline to include your full work history
-- Add more projects to the projects section
-- Update contact information and social links
-- Adjust the color scheme by modifying the CSS variables
+## Languages
 
-## Structure
+The site is written in English and offers Portuguese, Spanish, Chinese, German and Swedish through the
+picker in the top bar. Each language is a dictionary from the English text to its translation, in
+`app/i18n/<lang>.js`; anything not translated falls back to English. After changing any text:
 
-- `index.html` - Main HTML structure
-- `css/style.css` - Styling for the website
-- `js/script.js` - JavaScript functionality
-- `images/` - Directory for storing images
+    node app/i18n.mjs check     # lists strings that still need translating, per language
 
-## Local Development
+To add or update translations, write a JSON file mapping each English string to its translation and run
+`node app/i18n.mjs pack <lang> <file.json>`. `node app/i18n.mjs extract` prints every English string.
+The plain résumé inside `index.html` and `llms.txt` (for search engines and AI assistants) stay in English.
 
-To view the site locally, simply open the `index.html` file in your web browser.
+## Layout
+
+- `index.html` – page shell and the generated plain résumé
+- `app/profile.js` – all content
+- `app/app.js`, `app/demos.js`, `app/style.css` – the workspace
+- `app/build.mjs` – generator for the static résumé, JSON-LD and `llms.txt`
+- `app/i18n.js`, `app/i18n.mjs`, `app/i18n/` – language picker, translation tooling and dictionaries
+- `icons/`, `images/`, `certificates/`, `gifs/`, `videos/` – media
+- `projects/Parental-Companion/` and `css/style.css` – the Parent Companion pages (terms and privacy policy)
+
+## Local preview
+
+    python3 -m http.server 8765
 
 ## License
 
-MIT 
+MIT

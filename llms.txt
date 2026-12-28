@@ -1,0 +1,141 @@
+# Matheus Duque
+
+> Data & MLOps Engineer, Sweden. I am a data and machine-learning platform engineer. I build the systems that move a company's data reliably and that let its teams train, test and run AI models safely.
+
+Recent work: leading the data engineering team behind ads and recommendations at Truecaller, and building a platform that checks the quality of AI-generated answers for a digital health company.
+
+## Experience
+
+### Staff Data Engineer, Data Foundation Lead, Truecaller (Starting Jan 2027)
+
+Joining Truecaller directly to keep leading the same team. Planned for the first half of 2027.
+
+- Take the per-user encrypted ML feature pipelines into production
+- Roll out the redesigned interest and intent scoring pipeline
+- Build a new pipeline for partner conversion events
+- Merge the data product catalogue and the triage agent into one product
+
+### Data Foundation Lead (Consultant), Uppdraget, at Truecaller (Sep 2026 to Dec 2026)
+
+Leading the data engineering team that owns the data pipelines behind ads and recommendations.
+
+- Defined the team's target architecture and roadmap, and merged two groups of data engineers into one team
+- Built a deployment quality gate: dbt-enforced data contracts, tiers, SLAs and offline CI tests on synthetic data
+- Built health monitoring that turns failures into incidents, and an AI triage agent that diagnoses them
+- Led the design of a company-wide catalogue of data products with owners, lineage and health
+- Led the audit and redesign of the pipeline that scores user interest and intent
+- Privacy champion: mapped personal data and led the move of ML feature pipelines to per-user encryption
+
+### MLOps Engineer, inData Labs (Apr 2026 to present)
+
+Working with a digital health company on the platform it uses to evaluate LLM outputs.
+
+- Main contributor to an LLM-as-a-judge platform: a FastAPI service on Databricks Apps, available through REST and MCP
+- Built the platform's MCP server, so AI agents can use the same operations as the REST API
+- Built the evaluation dataset API and a prompt registry API and web UI on MLflow and Unity Catalog
+- Cut the load time of a 974-row evaluation from 106 s to 2 s on repeat reads by indexing MLflow traces in Postgres
+- Turned a research prototype that ran on one laptop into a deployed service
+- Wrote Terraform for service identities, permissions, databases and cross-cloud storage access
+- Led the technical evaluation and architecture for a human labelling platform for LLM outputs
+
+### Software Developer, MLOps, Scania Sverige (Feb 2024 to Apr 2026)
+
+DataOps, ModelOps and DevOps (MLOps) for Autonomous Solutions.
+
+- Drove the MLOps initiative for autonomous-driving teams
+- Cut the time to create a new model from months to days
+- Established a single source of truth for datasets, models and experiment results
+
+### Team Leader, Supply Chain Developer, Scania Sverige (Aug 2022 to Jan 2024)
+
+Led a digitalisation and automation team for global in-house logistics.
+
+- Responsible for solutions used worldwide
+- Connected all production units
+
+### Logistics and data roles (five positions), Scania Latin America (May 2018 to Aug 2022)
+
+From engineering intern to logistics developer: automating and digitalising logistics, first in Brazil and then in Sweden.
+
+- Logistics Developer, Sweden (Aug 2021 to Aug 2022): ran projects and forums with production units in Brazil, the Netherlands, Sweden and France, and started agile ways of working in the team
+- Data Analyst, Brazil (Mar 2021 to Aug 2021): digitalisation and automation with the data governance and digital office teams
+- Process Analyst, Brazil (Mar 2020 to Mar 2021): tools in Python, Power BI and AWS that keep the logistics flow stable and reduce cost
+- Technician, Brazil (Oct 2018 to Mar 2020): automated processes with Python and Oracle SQL; warehouse assessments in Brazil, Sweden and the Netherlands
+- Engineer Intern, Brazil (May 2018 to Oct 2018): Power BI dashboards and Python forecasts of warehouse occupation
+
+## Platforms built
+
+### llm judge platform (inData Labs)
+
+One service where the teams of a digital health company define AI judges, test them, run them on datasets and compare results. Other internal tools call it instead of building their own evaluation.
+
+Result: creating a new ai judge went from weeks to minutes; opening a 974-row evaluation went from 106 s to 2 s; how teams evaluate ai answers went from each tool built its own to one shared platform.
+
+- Judges are created, versioned, run and evaluated through one API
+- Same operations over REST and MCP, so AI agents can use it too
+- Evaluation datasets with versions, lineage and an audit log
+- Prompt registry with version aliases and history
+- Token usage and cost reporting, with prompt caching
+- Large video and audio inputs across AWS and Google Cloud
+
+### mlops platform (Scania)
+
+The MLOps initiative for Autonomous Solutions: shared DataOps, ModelOps and DevOps practices so that teams can take a model from idea to deployment the same way.
+
+Result: creating a new model went from months to days; where datasets, models and results live went from scattered across teams to one source of truth.
+
+- DataOps: data for training handled the same way across teams
+- ModelOps: models trained, tracked and released through one path
+- DevOps: automated build and deployment
+
+### asset watch (Truecaller)
+
+One place to see every data product, whether it is healthy, and who is fixing it. It combines a catalogue, a deployment quality gate and an incident triage agent.
+
+Result: finding information about any data asset went from asking around to under 30 seconds; data contract checks went from after the fact to at deploy; incident to diagnosed ticket went from manual to automatic.
+
+- Catalogue of data products with owners, lineage, cost and health
+- Quality gate: data contracts enforced by dbt, with tiers and SLAs per pipeline
+- Offline tests on synthetic data in CI
+- Monitoring that turns freshness, volume and job failures into incidents
+- AI triage agent that diagnoses each incident and keeps one ticket per failure
+- Open to everyone in the company, not only engineers
+
+## Skills
+
+- Programming languages: Python, SQL, YAML, Markdown, Java, Kotlin, JavaScript, TypeScript
+- Cloud & DevOps: Databricks, AWS, Docker, Linux, Terraform, Google Cloud, Azure
+- Data Engineering: BigQuery, Airflow, dbt, Apache Spark, Unity Catalog
+- Data Science: Pandas, NumPy, Power BI, Scikit-learn, Matplotlib, Plotly
+- AI & ML: MLflow, LLM evaluation, Hugging Face, PyTorch, TensorFlow
+- LLMs & Generative AI: MCP, Claude, Gemini, OpenAI, DeepSeek, ollama
+- Databases: MySQL, PostgreSQL, SQLAlchemy, MongoDB
+- Web Development: FastAPI, Streamlit, Django, Flask, CSS, React
+- Version Control & CI/CD: GitHub, GitLab, GitHub Actions
+- Tools: Jira, Confluence, Cursor, Figma, Postman, Obsidian, Anaconda
+
+## Projects
+
+- Project Mosquito (Android app, built at Scania): Connects to DJI drones, reads QR codes and barcodes from the video feed, and integrates with an ERP for warehouse cycle counting.
+- Comment-Linker (VS Code extension, personal project): Creates clickable links within comments in Python files, pointing to other files, locations or specific lines in the codebase.
+
+## Certifications and education
+
+- Databricks Certified Data Engineer Associate
+- AWS Cloud Practitioner
+- B.S. Mechanical Engineering, Mauá Institute of Technology, 2014 to 2019
+- Languages: Portuguese (native), English (fluent), Spanish (advanced), Swedish (basic)
+
+## Practical details
+
+- What roles are you open to? Staff or Lead Data Engineer, or MLOps / ML and AI Platform Engineer.
+- Where do you work from? Remote only, based in Sweden.
+- Are you available? Not actively looking, but open to a conversation about the right role.
+- Do you need visa sponsorship? No. I have Swedish residence and can work in Sweden without sponsorship.
+- Which languages do you work in? English and Portuguese fluently, Spanish at an advanced level, Swedish at a basic level.
+
+## Contact
+
+- email: antunesdq@gmail.com
+- github: github.com/antunesdq
+- linkedin: linkedin.com/in/antunesdq

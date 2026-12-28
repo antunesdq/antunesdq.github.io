@@ -1,830 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-engine="bq">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matheus Duque</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matheus Duque · Data &amp; MLOps Engineer</title>
+<!--build:head-->
+<meta name="description" content="Matheus Duque, Data &amp; MLOps Engineer in Sweden. I am a data and machine-learning platform engineer. I build the systems that move a company's data reliably and that let its teams train, test and run AI models safely.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Matheus Duque · Data &amp; MLOps Engineer">
+<meta property="og:description" content="I am a data and machine-learning platform engineer. I build the systems that move a company's data reliably and that let its teams train, test and run AI models safely.">
+<meta property="og:url" content="https://www.antunesdq.me/">
+<meta property="og:image" content="https://www.antunesdq.me/images/Matt.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://www.antunesdq.me/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Matheus Duque","jobTitle":"Data & MLOps Engineer","description":"I am a data and machine-learning platform engineer. I build the systems that move a company's data reliably and that let its teams train, test and run AI models safely.","address":{"@type":"PostalAddress","addressLocality":"Sweden"},"worksFor":{"@type":"Organization","name":"Truecaller"},"knowsAbout":["Python","SQL","YAML","Markdown","Java","Kotlin","JavaScript","TypeScript","Databricks","AWS","Docker","Linux","Terraform","Google Cloud","Azure","BigQuery","Airflow","dbt","Apache Spark","Unity Catalog","Pandas","NumPy","Power BI","Scikit-learn","Matplotlib","Plotly","MLflow","LLM evaluation","Hugging Face","PyTorch","TensorFlow","MCP","Claude","Gemini","OpenAI","DeepSeek","ollama","MySQL","PostgreSQL","SQLAlchemy","MongoDB","FastAPI","Streamlit","Django","Flask","CSS","React","GitHub","GitLab","GitHub Actions","Jira","Confluence","Cursor","Figma","Postman","Obsidian","Anaconda"],"knowsLanguage":["Portuguese","English","Spanish","Swedish"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Databricks Certified Data Engineer Associate"},{"@type":"EducationalOccupationalCredential","name":"AWS Cloud Practitioner"}],"sameAs":["https://github.com/antunesdq","https://linkedin.com/in/antunesdq"]}</script>
+<!--/build:head-->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app/style.css">
+<script>
+  // Start in the visitor's own light or dark preference; remember a manual switch.
+  try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+</script>
 </head>
 <body>
-    <!-- Page loading animation -->
-    <div class="page-transition">
-        <div class="loader"></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="mark"></span><span class="brand-name">antunesdq</span></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button id="theme" class="ghost" title="Switch light and dark">◐ <span>Theme</span></button>
+      <div class="who"><span class="avatar" id="avatar"></span><span id="who-name"></span></div>
     </div>
-    
-    <!-- Background container will be created dynamically via JavaScript -->
-    
-    <header>
-        <div class="container">
-            <h1>Matheus Duque <span class="subtitle">Software Developer</span></h1>
-        </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="crumbs" id="crumbs"></div>
+      <div class="search">
+        <input id="search" type="search" placeholder="Search queries, roles, projects…  ( / )" autocomplete="off">
+        <ul id="hits" hidden></ul>
+      </div>
+      <div class="langpick" id="lang"></div>
+      <div class="engine" role="group" aria-label="Compute engine">
+        <button data-engine="bq">BigQuery</button>
+        <button data-engine="dbx">Databricks SQL</button>
+      </div>
     </header>
-
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#languages">Languages</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <section id="hero" class="container">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h2>Building <span>intelligent solutions</span> with code and data</h2>
-                <p>Software Developer specializing in MLOps and Autonomous Solutions at Scania</p>
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn primary">Get in touch</a>
-                    <a href="#projects" class="btn secondary">View my work</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="images/Matt.jpg" alt="Matheus Duque" class="profile-pic" />
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="container section">
-        <h2>👋 About Me</h2>
-        <div class="about-content card-base">
-            <p>I'm a Software Developer based in Sweden, currently working at Scania Sverige. With a focus on MLOps and Autonomous Solutions, I specialize in combining software engineering expertise with ML capabilities to tackle complex problems in the automotive industry.</p>
-            
-            <p>My career journey has taken me from Brazil to Sweden, with experience in various roles from Engineer Intern to Team Leader, focusing on logistics, data analysis, and now software development for autonomous vehicles.</p>
-            
-            <p>When I'm not coding, you can find me enjoying FPS, RTS, RPG, or card games, reading sci-fi, fantasy, or horror books, or staying active through swimming, biking, and hiking.</p>
-        </div>
-    </section>
-
-    <section id="skills" class="container section">
-        <h2>💻 Technical Skills</h2>
-        <div class="skills-container">
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-code"></i> Programming Languages</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/python.svg" alt="Python">
-                        <span class="skill-name">Python</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/YAML.svg" alt="YAML">
-                        <span class="skill-name">YAML</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Markdown.svg" alt="Markdown">
-                        <span class="skill-name">Markdown</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/java.svg" alt="Java">
-                        <span class="skill-name">Java</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Kotlin.svg" alt="Kotlin">
-                        <span class="skill-name">Kotlin</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/JavaScript.svg" alt="JavaScript">
-                        <span class="skill-name">JavaScript</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/TypeScript.svg" alt="TypeScript">
-                        <span class="skill-name">TypeScript</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/databricks.svg" alt="Databricks">
-                        <span class="skill-name">Databricks</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/AWS.svg" alt="AWS">
-                        <span class="skill-name">AWS</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Docker.svg" alt="Docker">
-                        <span class="skill-name">Docker</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Linux.svg" alt="Linux">
-                        <span class="skill-name">Linux</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/HashiCorp Terraform.svg" alt="Terraform">
-                        <span class="skill-name">Terraform</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Azure.svg" alt="Azure">
-                        <span class="skill-name">Azure</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Google Cloud.svg" alt="Google Cloud Platform">
-                        <span class="skill-name">Google Cloud</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-chart-line"></i> Data Science</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/Pandas.svg" alt="Pandas">
-                        <span class="skill-name">Pandas</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/NumPy.svg" alt="NumPy">
-                        <span class="skill-name">NumPy</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Apache Spark.svg" alt="Apache Spark">
-                        <span class="skill-name">Apache Spark</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/powerbi.svg" alt="Power BI">
-                        <span class="skill-name">Power BI</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/scikit-learn.svg" alt="scikit-learn">
-                        <span class="skill-name">Scikit-learn</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Matplotlib.svg" alt="Matplotlib">
-                        <span class="skill-name">Matplotlib</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="https://plotly.com/all_static/images/icon-dash.png" alt="Plotly">
-                        <span class="skill-name">Plotly</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-robot"></i> AI & ML</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/mlflow.svg" alt="MLflow">
-                        <span class="skill-name">MLflow</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/huggingface.svg" alt="Hugging Face">
-                        <span class="skill-name">Hugging Face</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/PyTorch.svg" alt="PyTorch">
-                        <span class="skill-name">PyTorch</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/TensorFlow.svg" alt="TensorFlow">
-                        <span class="skill-name">TensorFlow</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-robot"></i> LLMs & Generative AI</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/openai.svg" alt="OpenAI">
-                        <span class="skill-name">OpenAI</span>
-                    </li>
-                    <li>
-                        <img src="/icons/deepseek.png" alt="LangChain">
-                        <span class="skill-name">DeepSeek</span>
-                    </li>
-                    <li>
-                        <img src="/icons/claude.svg" alt="Claude">
-                        <span class="skill-name">Claude</span>
-                    </li>
-                    <li>
-                        <img src="/icons/gemini.svg" alt="Gemini">
-                        <span class="skill-name">Gemini</span>
-                    </li>
-                    <li>
-                        <img src="/icons/ollama.png" alt="ollama">
-                        <span class="skill-name">ollama</span>
-                    </li>
-                </ul>
-            </div>
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-database"></i> Databases</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/MySQL.svg" alt="MySQL">
-                        <span class="skill-name">MySQL</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/PostgreSQL.svg" alt="PostgreSQL">
-                        <span class="skill-name">PostgreSQL</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/MongoDB.svg" alt="MongoDB">
-                        <span class="skill-name">MongoDB</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-window-maximize"></i> Web Development</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/Streamlit.svg" alt="Streamlit">
-                        <span class="skill-name">Streamlit</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Django.svg" alt="Django">
-                        <span class="skill-name">Django</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/Flask.svg" alt="Flask">
-                        <span class="skill-name">Flask</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS">
-                        <span class="skill-name">CSS</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/React.svg" alt="React">
-                        <span class="skill-name">React</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-code-branch"></i> Version Control & CI/CD</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/GitLab.svg" alt="GitLab">
-                        <span class="skill-name">GitLab</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/GitHub.svg" alt="GitHub">
-                        <span class="skill-name">GitHub</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <img src="/icons/GitHub Actions.svg" alt="GitHub Actions">
-                        <span class="skill-name">GitHub Actions</span>
-                        <div class="skill-rating">
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star filled"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skill-category card-base">
-                <h3><i class="fas fa-tools"></i> Tools & Productivity</h3>
-                <ul class="skill-list">
-                    <li>
-                        <img src="/icons/Jira.svg" alt="Jira">
-                        <span class="skill-name">Jira</span>
-                    </li>
-                    <li>
-                        <img src="/icons/Confluence.svg" alt="Confluence">
-                        <span class="skill-name">Confluence</span>
-                    </li>
-                    <li>
-                        <img src="/icons/cursor.svg" alt="Cursor">
-                        <span class="skill-name">Cursor</span>
-                    </li>
-                    <li>
-                        <img src="/icons/Figma.svg" alt="Figma">
-                        <span class="skill-name">Figma</span>
-                    </li>
-                    <li>
-                        <img src="/icons/Postman.svg" alt="Postman">
-                        <span class="skill-name">Postman</span>
-                    </li>
-                    <li>
-                        <img src="/icons/obsidian.svg" alt="Obsidian">
-                        <span class="skill-name">Obsidian</span>
-                    </li>
-                    <li>
-                        <img src="/icons/Anaconda.svg" alt="Anaconda">
-                        <span class="skill-name">Anaconda</span>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="container section">
-        <h2>🚀 Work Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-date">
-                    <span>Feb 2024 - Present</span>
-                </div>
-                <div class="timeline-content card-base">
-                    <h3>Software Developer</h3>
-                    <h4>Scania Sverige, Södertälje, Sweden <img src="images/flags/sweden.png" alt="Sweden Flag" class="country-flag"></h4>
-                    <p>Working on DataOps, ModelOps and DevOps (MLOps) for Autonomous Solutions.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">
-                    <span>Aug 2022 - Jan 2024</span>
-                </div>
-                <div class="timeline-content card-base">
-                    <h3>Team Leader Supply Chain Developer</h3>
-                    <h4>Scania Sverige, Södertälje, Sweden <img src="images/flags/sweden.png" alt="Sweden Flag" class="country-flag"></h4>
-                    <p>Worked on a digitalization and automation team for global inhouse logistics development, responsible for developing solutions worldwide and connecting all production units.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">
-                    <span>Aug 2021 - Aug 2022</span>
-                </div>
-                <div class="timeline-content card-base">
-                    <h3>Logistics Developer</h3>
-                    <h4>Scania Sverige, Sweden <img src="images/flags/sweden.png" alt="Sweden Flag" class="country-flag"></h4>
-                    <p>Focused on digitalization and automation of logistics. Started projects to make it more efficient and stable. Managed projects/forums with all production units (Brazil, Netherlands, Sweden and France) and started agile implementation within our team.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">
-                    <span>Mar 2021 - Aug 2021</span>
-                </div>
-                <div class="timeline-content card-base">
-                    <h3>Data Analyst</h3>
-                    <h4>Scania Group, Brazil <img src="images/flags/brazil.png" alt="Brazil Flag" class="country-flag"></h4>
-                    <p>Balanced between the data governance and digital office teams, aiding them on the digitalization and automation of processes within the company.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">
-                    <span>Mar 2020 - Mar 2021</span>
-                </div>
-                <div class="timeline-content card-base">
-                    <h3>Process Analyst</h3>
-                    <h4>Scania Group, São Bernardo do Campo, Brazil <img src="images/flags/brazil.png" alt="Brazil Flag" class="country-flag"></h4>
-                    <p>Responsible for creating tools to aid the logistics team regarding maintaining the flow stable and reduce costs. Projects built using tools like Power BI, AWS and primarily written in Python.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">
-                    <span>Oct 2018 - Mar 2020</span>
-                </div>
-                <div class="timeline-content card-base">
-                    <h3>Technician</h3>
-                    <h4>Scania Group, São Paulo, Brazil <img src="images/flags/brazil.png" alt="Brazil Flag" class="country-flag"></h4>
-                    <p>Created dashboards to aid logistics processes using Power BI, automated complex processes with Python programming and Oracle SQL. Participated in assessments on warehouses in Brazil, Sweden and Netherlands.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">
-                    <span>May 2018 - Oct 2018</span>
-                </div>
-                <div class="timeline-content card-base">
-                    <h3>Engineer Intern</h3>
-                    <h4>Scania Group, São Paulo, Brazil <img src="images/flags/brazil.png" alt="Brazil Flag" class="country-flag"></h4>
-                    <p>Created dashboards to aid the logistic center with information about ongoing process using Power BI. Developed forecast tools to predict the warehouse occupation for the next few months using Python.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="education" class="container section">
-        <h2>🎓 Education</h2>
-        <div class="education-container">
-            <div class="education-item card-base">
-                <div class="education-logo">
-                    <img src="icons/Maua.png" alt="Mauá Institute of Technology" class="edu-logo">
-                </div>
-                <div class="education-details">
-                    <div class="education-top-row">
-                        <h3>B.S. in Mechanical Engineering</h3>
-                        <div class="education-location">
-                            <i class="fas fa-map-marker-alt"></i> São Paulo, Brazil <img src="images/flags/brazil.png" alt="Brazil Flag" class="country-flag">
-                        </div>
-                    </div>
-                    <div class="education-bottom-row">
-                        <h4>Mauá Institute of Technology</h4>
-                        <div class="education-date">
-                            <i class="far fa-calendar-alt"></i> Feb 2014 - Dec 2019
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="certifications" class="container section">
-        <h2>🏆 Certifications</h2>
-        <div class="certifications-container">
-            <div class="certification-card card-base">
-                <div class="certification-logo">
-                    <img src="/certificates/databricks-certified-data-engineer-associate.png" alt="Databricks Certification" class="cert-image">
-                </div>
-                <div class="certification-details">
-                    <h3>Databricks Engineer Associate</h3>
-                    <a href="https://credentials.databricks.com/195e3c99-67f5-4122-81bb-634012f316ad#acc.XQfSaeBl" target="_blank" class="certification-link">View Credential</a>
-                </div>
-            </div>
-            <div class="certification-card card-base">
-                <div class="certification-logo">
-                    <img src="/certificates/aws-certified-cloud-practitioner.png" alt="AWS Certification" class="cert-image">
-                </div>
-                <div class="certification-details">
-                    <h3>AWS Cloud Practitioner</h3>
-                    <a href="https://www.credly.com/badges/9040f120-8699-427d-998f-7aefa9d3e36d/public_url" target="_blank" class="certification-link">View Credential</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="languages" class="container section">
-        <h2>🌍 Languages</h2>
-        <div class="languages-container">
-            <div class="language-item card-base">
-                <span class="language-name">Portuguese <img src="images/flags/brazil.png" alt="Brazil Flag" class="language-flag"></span>
-                <div class="language-proficiency">
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                </div>
-            </div>
-            <div class="language-item card-base">
-                <span class="language-name">English <img src="images/flags/us.png" alt="US Flag" class="language-flag"></span>
-                <div class="language-proficiency">
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                </div>
-            </div>
-            <div class="language-item card-base">
-                <span class="language-name">Spanish <img src="images/flags/mexico.png" alt="Mexico Flag" class="language-flag"></span>
-                <div class="language-proficiency">
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot"></span>
-                </div>
-            </div>
-            <div class="language-item card-base">
-                <span class="language-name">Swedish <img src="images/flags/sweden.png" alt="Sweden Flag" class="language-flag"></span>
-                <div class="language-proficiency">
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot filled"></span>
-                    <span class="proficiency-dot"></span>
-                    <span class="proficiency-dot"></span>
-                    <span class="proficiency-dot"></span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="container section">
-        <h2>💼 Featured Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card card-base">
-                <div class="project-header">
-                    <div class="project-gif-container">
-                        <img src="gifs/Mosquito.gif" alt="Project Mosquito Demo" class="project-gif">
-                    </div>
-                    <div class="project-overlay">
-                    <i class="fas fa-mosquito"></i>
-                    <h3>Project Mosquito</h3>
-                    </div>
-                </div>
-                <p>Android app that connects to DJI drone to read barcodes and make REST API calls.</p>
-                <div class="project-footer">
-                    <span class="project-tech">Java</span>
-                    <a href="https://github.com/antunesdq/project-mosquito" class="project-link" target="_blank">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-            </div>
-            <div class="project-card card-base">
-                <div class="project-header">
-                    <div class="project-gif-container">
-                        <img src="gifs/CommentLinker.gif" alt="Comment-Linker Demo" class="project-gif">
-                    </div>
-                    <div class="project-overlay">
-                    <i class="fas fa-link"></i>
-                    <h3>Comment-Linker</h3>
-                    </div>
-                </div>
-                <p>Create clickable links within comments in Python files. Reference other files, locations, or specific lines in your codebase.</p>
-                <div class="project-footer">
-                    <span class="project-tech">TypeScript</span>
-                    <a href="https://github.com/antunesdq/Comment-Linker" class="project-link" target="_blank">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-            </div>
-            <div class="project-card card-base">
-                <div class="project-header">
-                    <div class="project-gif-container">
-                        <img src="images/parent-companion.png" alt="Parent Companion App Icon" class="project-gif">
-                    </div>
-                    <div class="project-overlay">
-                    <i class="fas fa-baby"></i>
-                    <h3>Parent Companion</h3>
-                    </div>
-                </div>
-                <p>Flutter app that keeps a baby's routine in one place with quick entry, clear visuals, and sharing across caretakers.</p>
-                <div class="project-footer">
-                    <span class="project-tech">Flutter</span>
-                    <a href="/projects/Parental-Companion/" class="project-link">
-                        <i class="fas fa-arrow-right"></i> View project
-                    </a>
-                </div>
-            </div>
-            <!-- More project cards can be added here -->
-        </div>
-    </section>
-
-    <section id="contact" class="container section">
-        <h2>📫 Get In Touch</h2>
-        <div class="contact-container">
-            <div class="contact-info">
-                <p>I'm always open to discussing new projects, opportunities, or partnerships.</p>
-                <div class="social-links">
-                    <a href="https://github.com/antunesdq" target="_blank" class="social-link github">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/antunesdq" target="_blank" class="social-link linkedin">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:antunesdq@gmail.com" class="social-link email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="current-year">2026</span> Matheus Duque. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="js/script.js"></script>
-    <script src="js/skillcards.js?v=1.2"></script>
-    <script>
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+    <main id="view">
+<!--build:resume-->
+<article id="resume">
+<h1>Matheus Duque</h1>
+<p><strong>Data &amp; MLOps Engineer</strong> · Sweden</p>
+<p>I am a data and machine-learning platform engineer. I build the systems that move a company's data reliably and that let its teams train, test and run AI models safely.</p>
+<p>Recent work: leading the data engineering team behind ads and recommendations at Truecaller, and building a platform that checks the quality of AI-generated answers for a digital health company.</p>
+<h2>Experience</h2>
+<section><h3>Staff Data Engineer, Data Foundation Lead, Truecaller</h3>
+<p class="when">Starting Jan 2027 · Sweden</p>
+<p>Joining Truecaller directly to keep leading the same team. Planned for the first half of 2027.</p>
+<ul><li>Take the per-user encrypted ML feature pipelines into production</li><li>Roll out the redesigned interest and intent scoring pipeline</li><li>Build a new pipeline for partner conversion events</li><li>Merge the data product catalogue and the triage agent into one product</li></ul></section>
+<section><h3>Data Foundation Lead (Consultant), Uppdraget, at Truecaller</h3>
+<p class="when">Sep 2026 to Dec 2026 · Sweden</p>
+<p>Leading the data engineering team that owns the data pipelines behind ads and recommendations.</p>
+<ul><li>Defined the team's target architecture and roadmap, and merged two groups of data engineers into one team</li><li>Built a deployment quality gate: dbt-enforced data contracts, tiers, SLAs and offline CI tests on synthetic data</li><li>Built health monitoring that turns failures into incidents, and an AI triage agent that diagnoses them</li><li>Led the design of a company-wide catalogue of data products with owners, lineage and health</li><li>Led the audit and redesign of the pipeline that scores user interest and intent</li><li>Privacy champion: mapped personal data and led the move of ML feature pipelines to per-user encryption</li></ul></section>
+<section><h3>MLOps Engineer, inData Labs</h3>
+<p class="when">Apr 2026 to present · Sweden</p>
+<p>Working with a digital health company on the platform it uses to evaluate LLM outputs.</p>
+<ul><li>Main contributor to an LLM-as-a-judge platform: a FastAPI service on Databricks Apps, available through REST and MCP</li><li>Built the platform's MCP server, so AI agents can use the same operations as the REST API</li><li>Built the evaluation dataset API and a prompt registry API and web UI on MLflow and Unity Catalog</li><li>Cut the load time of a 974-row evaluation from 106 s to 2 s on repeat reads by indexing MLflow traces in Postgres</li><li>Turned a research prototype that ran on one laptop into a deployed service</li><li>Wrote Terraform for service identities, permissions, databases and cross-cloud storage access</li><li>Led the technical evaluation and architecture for a human labelling platform for LLM outputs</li></ul></section>
+<section><h3>Software Developer, MLOps, Scania Sverige</h3>
+<p class="when">Feb 2024 to Apr 2026 · Södertälje, Sweden</p>
+<p>DataOps, ModelOps and DevOps (MLOps) for Autonomous Solutions.</p>
+<ul><li>Drove the MLOps initiative for autonomous-driving teams</li><li>Cut the time to create a new model from months to days</li><li>Established a single source of truth for datasets, models and experiment results</li></ul></section>
+<section><h3>Team Leader, Supply Chain Developer, Scania Sverige</h3>
+<p class="when">Aug 2022 to Jan 2024 · Södertälje, Sweden</p>
+<p>Led a digitalisation and automation team for global in-house logistics.</p>
+<ul><li>Responsible for solutions used worldwide</li><li>Connected all production units</li></ul></section>
+<section><h3>Logistics and data roles (five positions), Scania Latin America</h3>
+<p class="when">May 2018 to Aug 2022 · Brazil and Sweden</p>
+<p>From engineering intern to logistics developer: automating and digitalising logistics, first in Brazil and then in Sweden.</p>
+<ul><li>Logistics Developer, Sweden (Aug 2021 to Aug 2022): ran projects and forums with production units in Brazil, the Netherlands, Sweden and France, and started agile ways of working in the team</li><li>Data Analyst, Brazil (Mar 2021 to Aug 2021): digitalisation and automation with the data governance and digital office teams</li><li>Process Analyst, Brazil (Mar 2020 to Mar 2021): tools in Python, Power BI and AWS that keep the logistics flow stable and reduce cost</li><li>Technician, Brazil (Oct 2018 to Mar 2020): automated processes with Python and Oracle SQL; warehouse assessments in Brazil, Sweden and the Netherlands</li><li>Engineer Intern, Brazil (May 2018 to Oct 2018): Power BI dashboards and Python forecasts of warehouse occupation</li></ul></section>
+<h2>Platforms built</h2>
+<section><h3>llm judge platform (inData Labs)</h3>
+<p>One service where the teams of a digital health company define AI judges, test them, run them on datasets and compare results. Other internal tools call it instead of building their own evaluation.</p>
+<p><strong>Result:</strong> creating a new ai judge went from weeks to minutes; opening a 974-row evaluation went from 106 s to 2 s; how teams evaluate ai answers went from each tool built its own to one shared platform.</p>
+<ul><li>Judges are created, versioned, run and evaluated through one API</li><li>Same operations over REST and MCP, so AI agents can use it too</li><li>Evaluation datasets with versions, lineage and an audit log</li><li>Prompt registry with version aliases and history</li><li>Token usage and cost reporting, with prompt caching</li><li>Large video and audio inputs across AWS and Google Cloud</li></ul></section>
+<section><h3>mlops platform (Scania)</h3>
+<p>The MLOps initiative for Autonomous Solutions: shared DataOps, ModelOps and DevOps practices so that teams can take a model from idea to deployment the same way.</p>
+<p><strong>Result:</strong> creating a new model went from months to days; where datasets, models and results live went from scattered across teams to one source of truth.</p>
+<ul><li>DataOps: data for training handled the same way across teams</li><li>ModelOps: models trained, tracked and released through one path</li><li>DevOps: automated build and deployment</li></ul></section>
+<section><h3>asset watch (Truecaller)</h3>
+<p>One place to see every data product, whether it is healthy, and who is fixing it. It combines a catalogue, a deployment quality gate and an incident triage agent.</p>
+<p><strong>Result:</strong> finding information about any data asset went from asking around to under 30 seconds; data contract checks went from after the fact to at deploy; incident to diagnosed ticket went from manual to automatic.</p>
+<ul><li>Catalogue of data products with owners, lineage, cost and health</li><li>Quality gate: data contracts enforced by dbt, with tiers and SLAs per pipeline</li><li>Offline tests on synthetic data in CI</li><li>Monitoring that turns freshness, volume and job failures into incidents</li><li>AI triage agent that diagnoses each incident and keeps one ticket per failure</li><li>Open to everyone in the company, not only engineers</li></ul></section>
+<h2>Skills</h2>
+<ul><li><strong>Programming languages:</strong> Python, SQL, YAML, Markdown, Java, Kotlin, JavaScript, TypeScript</li><li><strong>Cloud &amp; DevOps:</strong> Databricks, AWS, Docker, Linux, Terraform, Google Cloud, Azure</li><li><strong>Data Engineering:</strong> BigQuery, Airflow, dbt, Apache Spark, Unity Catalog</li><li><strong>Data Science:</strong> Pandas, NumPy, Power BI, Scikit-learn, Matplotlib, Plotly</li><li><strong>AI &amp; ML:</strong> MLflow, LLM evaluation, Hugging Face, PyTorch, TensorFlow</li><li><strong>LLMs &amp; Generative AI:</strong> MCP, Claude, Gemini, OpenAI, DeepSeek, ollama</li><li><strong>Databases:</strong> MySQL, PostgreSQL, SQLAlchemy, MongoDB</li><li><strong>Web Development:</strong> FastAPI, Streamlit, Django, Flask, CSS, React</li><li><strong>Version Control &amp; CI/CD:</strong> GitHub, GitLab, GitHub Actions</li><li><strong>Tools:</strong> Jira, Confluence, Cursor, Figma, Postman, Obsidian, Anaconda</li></ul>
+<h2>Projects</h2>
+<ul><li><strong>Project Mosquito</strong> (Android app, built at Scania): Connects to DJI drones, reads QR codes and barcodes from the video feed, and integrates with an ERP for warehouse cycle counting.</li><li><strong>Comment-Linker</strong> (VS Code extension, personal project): Creates clickable links within comments in Python files, pointing to other files, locations or specific lines in the codebase.</li></ul>
+<h2>Certifications and education</h2>
+<ul><li>Databricks Certified Data Engineer Associate</li><li>AWS Cloud Practitioner</li><li>B.S. Mechanical Engineering, Mauá Institute of Technology, 2014 to 2019</li><li>Languages: Portuguese (native), English (fluent), Spanish (advanced), Swedish (basic)</li></ul>
+<h2>Contact</h2>
+<ul><li>email: <a href="mailto:antunesdq@gmail.com">antunesdq@gmail.com</a></li><li>github: <a href="https://github.com/antunesdq">github.com/antunesdq</a></li><li>linkedin: <a href="https://linkedin.com/in/antunesdq">linkedin.com/in/antunesdq</a></li></ul>
+</article>
+<!--/build:resume-->
+</main>
+  </div>
+</div>
+<script src="app/i18n.js"></script>
+<script src="app/profile.js"></script>
+<script src="app/demos.js"></script>
+<script src="app/app.js"></script>
 </body>
 </html>
