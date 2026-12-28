@@ -145,7 +145,6 @@ window.I18N.dict = {
  "Pick any skill and see where I actually used it.": "任选一项技能，看看我在哪里实际用过它。",
  "Eight years, from logistics intern in Brazil to leading a data team in Sweden.": "八年时间，从巴西的物流实习生成长为瑞典的数据团队负责人。",
  "Each role moved one step closer to platforms that other teams build on.": "每个职位都让我离“供其他团队在其上构建的平台”更近一步。",
- "A warehouse drone app from Scania, an editor extension from my spare time, and a taste of two platforms from work.": "一款来自 Scania 的仓库无人机应用、一个业余时间开发的编辑器扩展，以及两个工作平台的体验版。",
  "Three platforms in production, each one turning months or weeks of work into days or minutes.": "三个已投产的平台，每个都把数月或数周的工作缩短到几天或几分钟。",
  "What roles are you open to?": "你考虑哪些职位？",
  "Staff or Lead Data Engineer, or MLOps / ML and AI Platform Engineer.": "Staff 或 Lead Data Engineer，或 MLOps / ML 与 AI 平台工程师。",
@@ -283,5 +282,6 @@ window.I18N.dict = {
  "Advanced": "高级",
  "Swedish": "瑞典语",
  "Basic": "基础",
- "It plays on its own. Click anything to take over.": "会自动播放，点击任意项即可手动切换。"
+ "It plays on its own. Click anything to take over.": "会自动播放，点击任意项即可手动切换。",
+ "A taste of two platforms from work, an editor extension from my spare time, and a warehouse drone app from Scania.": "两个工作平台的体验版、一个业余时间写的编辑器扩展，以及在 Scania 做的仓库无人机应用。"
 };

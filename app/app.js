@@ -169,7 +169,7 @@
     const sel = P.projects[+state.projects] || P.projects[0], m = sel.media;
     return `<div class="cards">${P.projects.map((p, i) => `<button class="card ${p === sel ? 'on' : ''}" data-go="projects:${i}">${icon('projects')}<b>${esc(p.title)}</b><span>${esc(p.desc)}</span><span>${chip(p.kind)} ${p.tags.map(t => chip(t)).join(' ')}</span></button>`).join('')}</div>
       <div class="panel demo"><div class="demo-grid ${m ? '' : 'solo'}">
-        ${m ? `<figure class="media"><h3>${esc(m.caption)}</h3>${m.video ? `<video src="${esc(m.video)}" poster="${esc(m.poster)}" controls muted loop playsinline preload="none"></video>` : `<img src="${esc(m.src)}" alt="${esc(sel.title)}" loading="lazy">`}</figure>` : ''}
+        ${m ? `<figure class="media"><h3>${esc(m.caption)}</h3>${m.video ? `<video src="${esc(m.video)}" poster="${esc(m.poster)}" controls muted loop playsinline autoplay></video>` : `<img src="${esc(m.src)}" alt="${esc(sel.title)}" loading="lazy">`}</figure>` : ''}
         <div><h3>${t('Try it')} <span class="muted">${t('simulated in the browser')}</span></h3><div id="demo"></div></div>
       </div></div>`;
   };

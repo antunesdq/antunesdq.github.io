@@ -13,7 +13,7 @@ window.DEMOS = {
       <div class="shelves">${shelves.map(s => `<div class="shelf" data-loc="${s.loc}"><b>${s.loc}</b><i class="barcode"></i><span>SKU ${s.sku}</span></div>`).join('')}</div>
       <div class="log" data-log><div class="muted">${t('Waiting for take-off…')}</div></div>`;
     const log = el.querySelector('[data-log]');
-    el.querySelector('[data-act]').onclick = () => {
+    const fly = () => {
       clearInterval(timer); let i = 0; log.innerHTML = '';
       el.querySelectorAll('.shelf').forEach(x => x.className = 'shelf');
       timer = setInterval(() => {
@@ -29,7 +29,11 @@ window.DEMOS = {
         log.scrollTop = log.scrollHeight;
       }, 420);
     };
-    return () => clearInterval(timer);
+    el.querySelector('[data-act]').onclick = fly;
+    // Take off by itself the first time the demo is actually on screen
+    const seen = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { seen.disconnect(); fly(); } }, { threshold: 0.4 });
+    seen.observe(el);
+    return () => { clearInterval(timer); seen.disconnect(); };
   },
 
   // Comments in one file link to a line in another; clicking jumps there. Styled like a code editor.

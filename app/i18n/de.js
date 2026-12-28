@@ -145,7 +145,6 @@ window.I18N.dict = {
  "Pick any skill and see where I actually used it.": "Wählen Sie eine Kompetenz und sehen Sie, wo ich sie tatsächlich eingesetzt habe.",
  "Eight years, from logistics intern in Brazil to leading a data team in Sweden.": "Acht Jahre, vom Logistik-Praktikanten in Brasilien zum Leiter eines Datenteams in Schweden.",
  "Each role moved one step closer to platforms that other teams build on.": "Jede Rolle führte einen Schritt näher an Plattformen, auf denen andere Teams aufbauen.",
- "A warehouse drone app from Scania, an editor extension from my spare time, and a taste of two platforms from work.": "Eine Lagerdrohnen-App von Scania, eine Editor-Erweiterung aus meiner Freizeit und ein Einblick in zwei Plattformen aus dem Beruf.",
  "Three platforms in production, each one turning months or weeks of work into days or minutes.": "Drei Plattformen in Produktion, die jeweils Monate oder Wochen Arbeit auf Tage oder Minuten verkürzen.",
  "What roles are you open to?": "Für welche Rollen sind Sie offen?",
  "Staff or Lead Data Engineer, or MLOps / ML and AI Platform Engineer.": "Staff oder Lead Data Engineer bzw. MLOps / ML & AI Platform Engineer.",
@@ -283,5 +282,6 @@ window.I18N.dict = {
  "Advanced": "Fortgeschritten",
  "Swedish": "Schwedisch",
  "Basic": "Grundkenntnisse",
- "It plays on its own. Click anything to take over.": "Läuft automatisch. Klicken Sie auf ein Element, um selbst zu steuern."
+ "It plays on its own. Click anything to take over.": "Läuft automatisch. Klicken Sie auf ein Element, um selbst zu steuern.",
+ "A taste of two platforms from work, an editor extension from my spare time, and a warehouse drone app from Scania.": "Ein Einblick in zwei Plattformen aus dem Job, eine Editor-Erweiterung aus meiner Freizeit und eine Lagerdrohnen-App von Scania."
 };

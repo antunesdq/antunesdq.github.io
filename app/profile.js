@@ -20,7 +20,7 @@ window.PROFILE = {
     sql: 'Pick any skill and see where I actually used it.',
     dash: 'Eight years, from logistics intern in Brazil to leading a data team in Sweden.',
     pipe: 'Each role moved one step closer to platforms that other teams build on.',
-    projects: 'A warehouse drone app from Scania, an editor extension from my spare time, and a taste of two platforms from work.',
+    projects: 'A taste of two platforms from work, an editor extension from my spare time, and a warehouse drone app from Scania.',
     models: 'Three platforms in production, each one turning months or weeks of work into days or minutes.'
   },
   // Practical questions a recruiter asks, shown as a query in the SQL editor
@@ -140,14 +140,14 @@ window.PROFILE = {
   ],
   // work: true marks a simulated work platform (left out of the résumé's project list).  where: the employer, for a project built at work.  demo: a key in demos.js.  media: real footage shown beside the demo, either { video, poster } or { src } for an image.
   projects: [
-    { title: 'Project Mosquito', uses: ['Java'], kind: 'Android app, built at Scania', where: 'Scania', demo: 'drone', tags: ['Java', 'Android', 'DJI'], link: 'https://github.com/antunesdq/project-mosquito',
-      desc: 'Connects to DJI drones, reads QR codes and barcodes from the video feed, and integrates with an ERP for warehouse cycle counting.',
-      media: { video: 'videos/mosquito.mp4', poster: 'videos/mosquito-poster.jpg', caption: 'Real flight footage' } },
+    { title: 'LLM judge playground', kind: 'Work platform, simulated', work: true, demo: 'judge', tags: ['LLM evaluation', 'no real data'],
+      desc: 'A taste of the evaluation platform: pick an AI answer, run three judges on it and read their verdicts and cost.' },
     { title: 'Comment-Linker', uses: ['TypeScript', 'JavaScript'], kind: 'VS Code extension, personal project', demo: 'linker', tags: ['TypeScript', 'VS Code'], link: 'https://github.com/antunesdq/Comment-Linker',
       desc: 'Creates clickable links within comments in Python files, pointing to other files, locations or specific lines in the codebase.',
       media: { src: 'gifs/CommentLinker.gif', caption: 'Recorded in VS Code' } },
-    { title: 'LLM judge playground', kind: 'Work platform, simulated', work: true, demo: 'judge', tags: ['LLM evaluation', 'no real data'],
-      desc: 'A taste of the evaluation platform: pick an AI answer, run three judges on it and read their verdicts and cost.' },
+    { title: 'Project Mosquito', uses: ['Java'], kind: 'Android app, built at Scania', where: 'Scania', demo: 'drone', tags: ['Java', 'Android', 'DJI'], link: 'https://github.com/antunesdq/project-mosquito',
+      desc: 'Connects to DJI drones, reads QR codes and barcodes from the video feed, and integrates with an ERP for warehouse cycle counting.',
+      media: { video: 'videos/mosquito.mp4', poster: 'videos/mosquito-poster.jpg', caption: 'Real flight footage' } },
     { title: 'Asset Watch', kind: 'Work platform, simulated', work: true, demo: 'assets', tags: ['catalogue', 'AI triage', 'no real data'],
       desc: 'A taste of the data catalogue: search any data product, see its owner and health, and let the triage agent explain a failure.' }
   ],

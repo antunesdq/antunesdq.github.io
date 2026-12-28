@@ -116,8 +116,8 @@ Result: finding information about any data asset went from asking around to unde
 
 ## Projects
 
-- Project Mosquito (Android app, built at Scania): Connects to DJI drones, reads QR codes and barcodes from the video feed, and integrates with an ERP for warehouse cycle counting.
 - Comment-Linker (VS Code extension, personal project): Creates clickable links within comments in Python files, pointing to other files, locations or specific lines in the codebase.
+- Project Mosquito (Android app, built at Scania): Connects to DJI drones, reads QR codes and barcodes from the video feed, and integrates with an ERP for warehouse cycle counting.
 
 ## Certifications and education
 
