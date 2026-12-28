@@ -71,8 +71,6 @@ window.I18N.dict = {
  "Platform": "Plattform",
  "What it does": "Vad den gör",
  "scroll": "scrolla",
- "Scroll to step through": "Scrolla för att stega igenom",
- "Or just keep scrolling.": "Eller fortsätt bara scrolla.",
  "View": "Vy",
  "Query": "Fråga",
  "Role": "Roll",
@@ -284,5 +282,6 @@ window.I18N.dict = {
  "Spanish": "Spanska",
  "Advanced": "Avancerad",
  "Swedish": "Svenska",
- "Basic": "Grundläggande"
+ "Basic": "Grundläggande",
+ "It plays on its own. Click anything to take over.": "Spelas upp automatiskt. Klicka på något för att ta över."
 };

@@ -71,8 +71,6 @@ window.I18N.dict = {
  "Platform": "平台",
  "What it does": "功能简介",
  "scroll": "向下滚动",
- "Scroll to step through": "滚动以逐步浏览",
- "Or just keep scrolling.": "或者继续向下滚动。",
  "View": "视图",
  "Query": "查询",
  "Role": "职位",
@@ -284,5 +282,6 @@ window.I18N.dict = {
  "Spanish": "西班牙语",
  "Advanced": "高级",
  "Swedish": "瑞典语",
- "Basic": "基础"
+ "Basic": "基础",
+ "It plays on its own. Click anything to take over.": "会自动播放，点击任意项即可手动切换。"
 };

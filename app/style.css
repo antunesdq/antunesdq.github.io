@@ -309,3 +309,34 @@ i.st-power, button.st-power { background: var(--both); } .chip.st-power { color:
 #langmenu button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 8px; border-radius: 5px; font-size: 13px; } #langmenu button:hover, #langmenu button.on { background: var(--hover); }
 #langmenu b { font: 600 12px var(--mono); width: 22px; } #langmenu span { color: var(--muted); }
 @media print { .langpick { display: none; } }
+
+/* ---- timed steps: scrolling moves between sections, items play on a timer ---- */
+.sec { height: auto !important; }
+/* Pages: on desktop every section fills the window, so the next one only appears when it is paged in */
+@media (min-width: 821px) {
+  .sec { min-height: calc(100vh - 96px); margin-bottom: 0; padding-bottom: 72px; scroll-margin-top: 96px; }
+  .sec:last-child { margin-bottom: 0; }
+  .cue { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 35%, var(--panel)) var(--p, 0%), var(--panel) var(--p, 0%)); }
+}
+}
+.steps { gap: 6px; }
+.steps button { width: 22px; height: 6px; padding: 0; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; transition: width .25s; }
+.steps button:hover { background: var(--muted); } .steps button.on { width: 96px; background: color-mix(in srgb, var(--accent) 25%, var(--line)); }
+/* the current bar is a loading bar: empty until its section plays, filling over the dwell time, full once you take over */
+.steps button.on::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.steps.paused button.on::after { transform: scaleX(1); }
+.sec.playing .steps:not(.paused) button.on::after { animation: fill var(--dwell, 6s) linear both; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .sec.playing .steps button.on::after { animation: none; } }
+
+/* Next-page cue (desktop): a wordless chevron whose ring fills as you push; the page itself gives a little */
+#view { transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+@media (min-width: 821px) {
+  .cue { width: 32px; height: 28px; padding: 0; border: 0; background: none; box-shadow: none; justify-content: center; gap: 0; bottom: 10px; opacity: 1; }
+  .cue span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* just a chevron: it sinks and takes the accent colour as you push */
+  .cue i { width: 8px; height: 8px; margin: 0; animation: none; color: color-mix(in srgb, var(--accent) calc(var(--pn, 0) * 100%), var(--muted));
+           transform: translateY(calc(var(--pn, 0) * 7px - 2px)) rotate(45deg) scale(calc(1 + var(--pn, 0) * .35)); transition: transform .15s, color .15s; }
+  .cue:hover i { color: var(--accent); }
+}
+@media print { #view { transform: none !important; } }

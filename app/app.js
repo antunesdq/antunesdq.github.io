@@ -10,7 +10,7 @@
   try { history.scrollRestoration = 'manual'; } catch (e) {} // the page decides where to start, from the link
   let cleanup = null;
   const wide = matchMedia('(min-width: 821px)');
-  const state = { engine: 'bq', sql: 'whoami', skill: '', pipe: wide.matches ? P.roles[0].id : P.roles[P.roles.length - 2].id, projects: '0', models: '0' };
+  const state = { engine: 'bq', sql: 'whoami', skill: '', pipe: P.roles[0].id, projects: '0', models: '0' };
 
   const ENGINES = {
     bq: { label: 'BigQuery', compute: t('On-demand · EU'), ref: (s, t) => '`' + P.handle + '-portfolio.' + s + '.' + t + '`', month: c => `FORMAT_DATE('%b %Y', ${c})`, stat: 'bytes billed: 0 B' },
@@ -187,11 +187,30 @@
   // ---------- shell: one scrolling tour, plus a separate resume page ----------
   const TOUR = VIEWS.map(v => v.id).filter(id => id !== 'resume');
   let spy = 'home', mode = null, ranSql = false;
-  // Sections that advance one item per scroll step, like slides (desktop only)
+  // Sections whose items play one after another on a timer while the section is on screen.
+  // Scrolling only moves between sections; a click inside a section hands control to the visitor.
   const STEPS = { sql: () => QUERIES.map(q => q.id), pipe: () => P.roles.map(r => r.id), projects: () => P.projects.map((_, i) => String(i)), models: () => P.models.map((_, i) => String(i)) };
-  const TOP = 96, lastIdx = {};
+  const taken = {}, waited = {}, dwell = {};
+  // Seconds an item stays up: about a skim-read of its text, between 4 and 16 seconds
+  const TEXT = {
+    pipe: () => { const r = P.roles.find(x => x.id === state.pipe) || P.roles[0]; return [r.title, r.summary, ...r.bullets]; },
+    models: () => { const m = P.models[+state.models] || P.models[0]; return [m.desc, ...m.impact.flat(), ...m.features]; },
+    projects: () => { const p = P.projects[+state.projects] || P.projects[0]; return [p.desc, 'x '.repeat(18)]; }, // plus time to look at the demo
+    sql: () => (QUERIES.find(q => q.id === state.sql) || QUERIES[0]).rows().flat().map(String)
+  };
+  const seconds = id => { const s = TEXT[id]().join(' '), words = window.I18N.lang === 'zh' ? s.length / 1.7 : s.split(/\s+/).length; return Math.min(16, Math.max(4, Math.round(2 + words / 3.5))); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { Object.keys(STEPS).forEach(k => taken[k] = true); state.pipe = P.roles[P.roles.length - 2].id; }
   const cue = document.body.appendChild(Object.assign(document.createElement('button'), { className: 'cue', innerHTML: `<span>${t('scroll')}</span><i></i>` }));
-  cue.dataset.go = TOUR[1];
+  const TOPY = 96; // where a section's top sits when it is the current page
+  const setCue = (p = 0) => {
+    const next = TOUR[TOUR.indexOf(spy) + 1], v = next && VIEWS.find(x => x.id === next);
+    cue.classList.toggle('gone', mode !== 'tour' || !v || (!wide.matches && scrollY > 60));
+    if (v) { cue.dataset.go = next; cue.title = v.label; cue.setAttribute('aria-label', v.label); }
+    p = Math.min(1, p);
+    cue.style.setProperty('--p', p * 100 + '%'); cue.style.setProperty('--pn', p);
+    $('#view').style.transform = p ? `translateY(${-p * 26}px)` : ''; // the page gives a little as you push
+  };
 
   const chrome = () => {
     const active = mode === 'resume' ? 'resume' : spy;
@@ -211,25 +230,24 @@
     const el = $('#s-' + id); if (!el) return;
     const v = VIEWS.find(x => x.id === id);
     if (id === 'projects' && cleanup) { cleanup(); cleanup = null; }
-    const steps = STEPS[id] && el.classList.contains('stepped') ? STEPS[id]() : null;
-    const dots = steps ? `<span class="steps" title="${t('Scroll to step through')}">${steps.map(s => `<i class="${s === state[id] ? 'on' : ''}"></i>`).join('')}</span>` : '';
+    const steps = STEPS[id] ? STEPS[id]() : null; if (steps) dwell[id] = seconds(id);
+    const dots = steps ? `<span class="steps ${taken[id] ? 'paused' : ''}" style="--dwell:${dwell[id]}s">${steps.map(s => `<button class="${s === state[id] ? 'on' : ''}" data-go="${id}:${s}" aria-label="${steps.indexOf(s) + 1}"></button>`).join('')}</span>` : '';
     el.innerHTML = id === 'home' ? V.home() : `<div class="stick"><header class="sec-head">${icon(id)}<div><span class="tag">${v.label}</span><h2>${v.title}</h2></div>${dots}</header>
-      <p class="take">${esc(P.takeaways[id] || '')}</p>${v.hint ? `<p class="hint">${esc(v.hint)}${steps ? ' ' + t('Or just keep scrolling.') : ''}</p>` : ''}${V[id]()}</div>`;
+      <p class="take">${esc(P.takeaways[id] || '')}</p>${v.hint ? `<p class="hint">${esc(v.hint)}${steps && !taken[id] ? ' ' + t('It plays on its own. Click anything to take over.') : ''}</p>` : ''}${V[id]()}</div>`;
     if (id === 'pipe') fitFlow();
-    const st = el.querySelector('.stick'); if (st && steps) st.style.top = Math.min(TOP, innerHeight - st.offsetHeight - 16) + 'px';
     if (id === 'sql' && ranSql) runQuery();
     if (id === 'projects') { const p = P.projects[+state.projects] || P.projects[0]; cleanup = window.DEMOS[p.demo]($('#demo')); }
   };
   const io = new IntersectionObserver(entries => {
     const hit = entries.find(x => x.isIntersecting); if (!hit || mode !== 'tour') return;
-    spy = hit.target.dataset.sec; chrome();
+    spy = hit.target.dataset.sec; chrome(); waited[spy] = 0; setCue();
+    document.querySelectorAll('.sec').forEach(s => s.classList.toggle('playing', s === hit.target));
     history.replaceState(null, '', '#' + spy);
     if (spy === 'sql' && !ranSql) { ranSql = true; runQuery(); }
   }, { rootMargin: '-35% 0px -60% 0px' });
   const showTour = () => {
     mode = 'tour'; $('#view').className = 'tour';
-    $('#view').innerHTML = TOUR.map(id => { const n = STEPS[id] && wide.matches ? STEPS[id]().length : 0; return `<section class="sec ${n ? 'stepped' : ''}" id="s-${id}" data-sec="${id}" ${n ? `style="height:calc(100vh + ${(n - 1) * 45}vh)"` : ''}></section>`; }).join('');
-    for (const k in lastIdx) delete lastIdx[k];
+    $('#view').innerHTML = TOUR.map(id => `<section class="sec" id="s-${id}" data-sec="${id}"></section>`).join('');
     TOUR.forEach(paint);
     document.querySelectorAll('.sec').forEach(s => io.observe(s));
   };
@@ -242,32 +260,57 @@
     const [view, id] = target.split(':');
     if (view === 'resume') { showResume(); chrome(); return; }
     if (!TOUR.includes(view)) return;
-    if (id !== undefined && view in state) state[view] = id;
+    if (id !== undefined && view in state) { state[view] = id; taken[view] = true; }
     const wasTour = mode === 'tour';
     if (!wasTour) showTour(); else if (id !== undefined) paint(view);
     if (view !== spy || !wasTour) $('#s-' + view).scrollIntoView({ behavior: wasTour ? 'smooth' : 'auto', block: 'start' });
     chrome();
   };
 
+  // Pages (desktop): a section scrolls normally while it has more to show. At its edge the wheel meets
+  // resistance; push a little further and the next section slides fully into place.
+  const PUSH = 220; let push = 0, pushAt = 0, lockUntil = 0, relax = 0;
+  const secs = () => [...document.querySelectorAll('.sec')];
+  const pageTo = el => { lockUntil = performance.now() + 900; push = 0; clearTimeout(relax); setCue(); scrollTo({ top: el.getBoundingClientRect().top + scrollY - TOPY, behavior: still ? 'auto' : 'smooth' }); };
+  addEventListener('wheel', ev => {
+    if (mode !== 'tour' || !wide.matches || ev.ctrlKey || ev.target.closest('#skillmenu, #langmenu, #hits, .log, .ed-code, .scrollx')) return;
+    const now = performance.now();
+    if (now < lockUntil) { ev.preventDefault(); return; }
+    const all = secs(); let cur = all[0]; for (const s of all) if (s.getBoundingClientRect().top <= TOPY + 8) cur = s;
+    const r = cur.getBoundingClientRect(), dy = ev.deltaY * (ev.deltaMode === 1 ? 32 : 1), dir = Math.sign(dy);
+    if (!dir) return;
+    const room = dir > 0 ? r.bottom - innerHeight : TOPY - r.top; // how far this section can still scroll that way
+    if (room > 1) { if (Math.abs(dy) > room) { ev.preventDefault(); scrollBy(0, dir * room); } push = 0; setCue(); return; }
+    ev.preventDefault();
+    const next = all[all.indexOf(cur) + dir]; if (!next) return;
+    if (now - pushAt > 250) push = 0;
+    pushAt = now; push += Math.abs(dy); setCue(dir > 0 ? push / PUSH : 0);
+    clearTimeout(relax); relax = setTimeout(() => { push = 0; setCue(); }, 320); // let go and it springs back
+    if (push >= PUSH) pageTo(next);
+  }, { passive: false });
+
   let ticking = false;
   const onScroll = () => {
     ticking = false;
-    cue.classList.toggle('gone', mode !== 'tour' || scrollY > 60);
-    if (mode !== 'tour' || !wide.matches) return;
-    for (const id in STEPS) {
-      const el = $('#s-' + id), r = el.getBoundingClientRect(), ids = STEPS[id](), travel = r.height - innerHeight;
-      if (travel <= 0) continue;
-      const i = Math.floor(Math.min(0.999, Math.max(0, (TOP - r.top) / travel)) * ids.length);
-      if (i === lastIdx[id]) continue;
-      const first = lastIdx[id] === undefined; lastIdx[id] = i;
-      if (first) continue; // the first measurement only records where we are, so a deep link keeps its item
-      state[id] = ids[i]; paint(id);
-    }
+    if (!wide.matches) setCue();
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  wide.addEventListener('change', () => { if (mode === 'tour') { showTour(); chrome(); } });
+  wide.addEventListener('change', () => { if (mode === 'tour') { fitFlow(); setCue(); } });
+  // Play the items of the section in view, one at a time, stopping at the last one
+  setInterval(() => {
+    const id = spy;
+    if (mode !== 'tour' || document.hidden || !STEPS[id] || taken[id]) return;
+    waited[id] = (waited[id] || 0) + 1;
+    if (waited[id] < dwell[id]) return;
+    waited[id] = 0;
+    const ids = STEPS[id](), i = ids.indexOf(state[id]);
+    if (i < 0 || i >= ids.length - 1) taken[id] = true; else state[id] = ids[i + 1];
+    paint(id); $('#s-' + id).classList.add('playing');
+  }, 1000);
+  document.addEventListener('input', ev => { const s = ev.target.closest('.sec'); if (s) taken[s.dataset.sec] = true; });
 
   document.addEventListener('click', ev => {
+    const sec = ev.target.closest('.sec'); if (sec && STEPS[sec.dataset.sec] && !taken[sec.dataset.sec]) { taken[sec.dataset.sec] = true; if (!ev.target.closest('[data-go]')) { const h = sec.querySelector('.steps'); if (h) h.classList.add('paused'); } }
     const t = ev.target.closest('[data-go]'); if (t) { go(t.dataset.go); $('#hits').hidden = true; $('#search').value = ''; return; }
     const en = ev.target.closest('.engine button'); if (en) { state.engine = en.dataset.engine; chrome(); if (mode === 'tour') paint('sql'); return; }
     if (ev.target.closest('#run')) { ranSql = true; runQuery(); }
@@ -313,5 +356,5 @@
   const h = location.hash.slice(1).split('/');
   go(V[h[0]] ? h[0] + (h[1] ? ':' + h[1] : '') : 'home');
   if (!location.hash || h[0] === 'home') window.scrollTo(0, 0);
-  onScroll();
+  onScroll(); setCue();
 })();

@@ -71,8 +71,6 @@ window.I18N.dict = {
  "Platform": "Plattform",
  "What it does": "Was sie macht",
  "scroll": "scrollen",
- "Scroll to step through": "Scrollen, um Schritt für Schritt durchzugehen",
- "Or just keep scrolling.": "Oder einfach weiterscrollen.",
  "View": "Ansicht",
  "Query": "Abfrage",
  "Role": "Rolle",
@@ -284,5 +282,6 @@ window.I18N.dict = {
  "Spanish": "Spanisch",
  "Advanced": "Fortgeschritten",
  "Swedish": "Schwedisch",
- "Basic": "Grundkenntnisse"
+ "Basic": "Grundkenntnisse",
+ "It plays on its own. Click anything to take over.": "Läuft automatisch. Klicken Sie auf ein Element, um selbst zu steuern."
 };
